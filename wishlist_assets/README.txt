@@ -1,0 +1,1 @@
+All wishlisted items images must be 248*248 pixels and PNG

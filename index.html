@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eweb</title>
+    <link rel="preload" as="image" href="index_assets/pressed_wishlist_button.png">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            background: url("index_assets/background.jpg") center bottom / cover fixed;
+        }
+
+        .page {
+            position: relative;
+            width: min(100vw, 720px);
+            aspect-ratio: 2987 / 3456;
+            margin: auto;
+            background: url("index_assets/main_page.png") center / 100% 100% no-repeat;
+        }
+
+        .page img, .page a {
+            position: absolute;
+        }
+
+        .logo {
+            left: 16.27%;
+            top: 9.38%;
+            width: 67.49%;
+        }
+
+        .wishlist {
+            left: 32.27%;
+            top: 46.96%;
+            width: 35.49%;
+            aspect-ratio: 1060 / 388;
+            background: url("index_assets/wishlist_button.png") center / 100% 100% no-repeat;
+        }
+
+        .wishlist:active, .wishlist.pressed {
+            background-image: url("index_assets/pressed_wishlist_button.png");
+        }
+
+        .man {
+            left: 5.22%;
+            top: 54.54%;
+            width: 33.21%;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <img class="logo" src="index_assets/logo.png" alt="Eweb logo">
+        <a class="wishlist" id="wishlist" href="wishlist.html" aria-label="Wishlist"></a>
+        <img class="man" src="index_assets/man.png" alt="Smiling cartoon man waving">
+    </div>
+
+    <script>
+        var button = document.getElementById("wishlist");
+        button.onclick = function (event) {
+            event.preventDefault();
+            button.classList.add("pressed");
+            setTimeout(function () { location.href = button.href; }, 200);
+        };
+    </script>
+</body>
+</html>
